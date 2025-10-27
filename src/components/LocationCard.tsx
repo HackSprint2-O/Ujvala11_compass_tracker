@@ -28,13 +28,6 @@ export function LocationCard({ location, onClick }: LocationCardProps) {
             <IconComponent className="w-16 h-16 text-slate-400" />
           </div>
         )}
-        <div
-          className="absolute top-3 right-3 px-3 py-1.5 rounded-full text-white text-sm font-medium shadow-lg flex items-center gap-1.5"
-          style={{ backgroundColor: location.category.color }}
-        >
-          <IconComponent className="w-4 h-4" />
-          {location.category.name}
-        </div>
       </div>
 
       <div className="p-5">

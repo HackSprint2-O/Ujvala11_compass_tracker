@@ -3,6 +3,7 @@ import { MapPin, Calendar, TrendingUp, ArrowRight } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import type { LocationWithDetails } from '../types/database';
 import { LocationCard } from './LocationCard';
+import bgImage from '../../assets/bg1.jpg';
 
 interface HomePageProps {
   onNavigate: (page: 'map' | 'add') => void;
@@ -55,16 +56,16 @@ export function HomePage({ onNavigate, onLocationClick }: HomePageProps) {
   return (
     <div className="min-h-screen">
       <div
-        className="relative bg-gradient-to-br from-blue-600 to-blue-800 text-white py-20 px-4"
+        className="relative bg-gradient-to-br from-blue-600 to-blue-800 text-white py-28 px-4"
         style={{
-          backgroundImage: 'linear-gradient(rgba(37, 99, 235, 0.9), rgba(29, 78, 216, 0.9)), url(https://images.pexels.com/photos/256490/pexels-photo-256490.jpeg?auto=compress&cs=tinysrgb&w=1920)',
+          backgroundImage: `linear-gradient(rgba(37, 99, 235, 0.9), rgba(29, 78, 216, 0.9)), url(${bgImage})`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
         }}
       >
         <div className="max-w-4xl mx-auto text-center">
           <h1 className="text-5xl md:text-6xl font-bold mb-6">
-            Discover Your Campus
+            Govt Engineering college Hassan, Discover Your Campus
           </h1>
           <p className="text-xl md:text-2xl mb-8 text-blue-100">
             Explore locations, find events, and navigate your college like never before
@@ -88,7 +89,7 @@ export function HomePage({ onNavigate, onLocationClick }: HomePageProps) {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-16 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
           <div className="bg-white rounded-xl shadow-lg p-6 border-t-4 border-blue-600">
             <div className="flex items-center justify-between mb-2">

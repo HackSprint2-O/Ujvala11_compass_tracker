@@ -105,14 +105,13 @@ CREATE POLICY "Authenticated users can insert categories"
   TO authenticated
   WITH CHECK (true);
 
--- RLS Policies for locations (public read, authenticated write)
+-- RLS Policies for locations (public read and insert, authenticated update/delete)
 CREATE POLICY "Anyone can view locations"
   ON locations FOR SELECT
   USING (true);
 
-CREATE POLICY "Authenticated users can insert locations"
+CREATE POLICY "Anyone can insert locations"
   ON locations FOR INSERT
-  TO authenticated
   WITH CHECK (true);
 
 CREATE POLICY "Authenticated users can update locations"
@@ -126,14 +125,13 @@ CREATE POLICY "Authenticated users can delete locations"
   TO authenticated
   USING (true);
 
--- RLS Policies for location_images (public read, authenticated write)
+-- RLS Policies for location_images (public read and insert, authenticated delete)
 CREATE POLICY "Anyone can view location images"
   ON location_images FOR SELECT
   USING (true);
 
-CREATE POLICY "Authenticated users can insert images"
+CREATE POLICY "Anyone can insert images"
   ON location_images FOR INSERT
-  TO authenticated
   WITH CHECK (true);
 
 CREATE POLICY "Authenticated users can delete images"
@@ -143,12 +141,11 @@ CREATE POLICY "Authenticated users can delete images"
 
 -- Insert default categories
 INSERT INTO categories (name, icon, color) VALUES
-  ('Food', 'utensils', '#ef4444'),
-  ('Study', 'book-open', '#3b82f6'),
-  ('Event', 'calendar', '#8b5cf6'),
+  ('Library', 'book-open', '#3b82f6'),
   ('Sports', 'dumbbell', '#10b981'),
-  ('Admin', 'building', '#f59e0b'),
-  ('Hangout', 'users', '#ec4899')
+  ('Hostels', 'home', '#ec4899'),
+  ('Workshops', 'wrench', '#8b5cf6'),
+  ('Parking', 'car', '#6366f1')
 ON CONFLICT (name) DO NOTHING;
 
 -- Create function to update updated_at timestamp

@@ -11,3 +11,83 @@
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f7f9fa;
+    margin: 0;
+    padding: 0;
+  }
+  .index-container {
+    max-width: 480px;
+    margin: 60px auto 0 auto;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.11);
+    padding: 40px 30px 30px 30px;
+    text-align: center;
+  }
+  .index-title {
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: #2563eb;
+  }
+  .index-desc {
+    font-size: 1.1rem;
+    color: #444;
+    margin-bottom: 32px;
+    margin-top: 0;
+  }
+  .index-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-bottom: 15px;
+  }
+  .index-btn {
+    background: #2563eb;
+    color: #fff;
+    border: none;
+    padding: 14px;
+    border-radius: 7px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.17s;
+    letter-spacing: 0.5px;
+  }
+  .index-btn:hover {
+    background: #1d4ed8;
+  }
+  .index-link {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 500;
+    margin-top: 5px;
+    display: block;
+    transition: color 0.17s;
+  }
+  .index-link:hover {
+    color: #1e40af;
+    text-decoration: underline;
+  }
+</style>
+<div class="index-container">
+  <div class="index-title">Campus Explorer</div>
+  <p class="index-desc">Welcome! Start exploring the campus or try out features using the options below.</p>
+  <div class="index-actions">
+    <button class="index-btn" onclick="location.href='/app'">
+      🚩 Go to Compass Tracker
+    </button>
+    <button class="index-btn" onclick="location.href='/about'">
+      🧭 About This App
+    </button>
+    <button class="index-btn" onclick="location.href='/help'">
+      ❓ Get Help / FAQ
+    </button>
+  </div>
+  <a class="index-link" href="https://github.com/yourrepo/compass-tracker" target="_blank" rel="noopener">
+    View on GitHub
+  </a>
+</div>
